@@ -1,0 +1,22 @@
+# Runs the local Postgres database for Movie Memory on port 5434.
+services:
+  db:
+    image: docker.io/library/postgres:16
+    container_name: movie-memory-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: movie_memory
+    ports:
+      - "5434:5432"
+    volumes:
+      - movie-memory-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d movie_memory"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  movie-memory-db:

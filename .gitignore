@@ -1,0 +1,36 @@
+# Keeps secrets, dependencies and build output out of git.
+
+# Secrets
+.env
+.env*.local
+
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Test output
+coverage/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Assignment spec (kept locally, not committed)
+*.pdf
+
+/src/generated/prisma
